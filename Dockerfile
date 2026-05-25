@@ -18,10 +18,12 @@ LABEL org.opencontainers.image.source="https://github.com/threadwaste/landing-po
 LABEL org.opencontainers.image.description="A tiny web server for nb notebook bookmarks"
 LABEL org.opencontainers.image.licenses="MIT"
 
-# NB_DIR points the binary at the mount; NOTEBOOK and PORT are user-tunable.
+# NB_DIR points the binary at the mount; BIND_ADDRESS must be 0.0.0.0 so the
+# container's port mapping can reach the process.
 ENV NB_DIR=/nb \
     NOTEBOOK=bookmarks \
-    PORT=3000
+    PORT=3000 \
+    BIND_ADDRESS=0.0.0.0
 
 COPY --from=builder /build/target/release/landing-pod /usr/local/bin/landing-pod
 COPY root/ /

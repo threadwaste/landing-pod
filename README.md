@@ -74,6 +74,7 @@ services:
 | --- | --- | --- |
 | `NOTEBOOK` | `bookmarks` | Notebook name under `/nb` to serve |
 | `PORT` | `3000` | HTTP port (also `EXPOSE`d) |
+| `BIND_ADDRESS` | `0.0.0.0` in the image (`127.0.0.1` outside) | Address the binary binds to. Docker needs `0.0.0.0` so port-forwarding works. |
 | `PUID` / `PGID` | `911` | UID/GID the process runs as (set to match your host user) |
 | `TZ` | unset | Timezone, e.g. `America/New_York` |
 

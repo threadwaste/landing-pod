@@ -100,7 +100,8 @@ fn main() {
         process::exit(1);
     }
 
-    let addr = format!("127.0.0.1:{}", port);
+    let bind_address = env::var("BIND_ADDRESS").unwrap_or_else(|_| "127.0.0.1".to_string());
+    let addr = format!("{}:{}", bind_address, port);
     let server = Server::http(&addr).expect("failed to bind");
     eprintln!("serving {} on http://{}", dir.display(), addr);
 
