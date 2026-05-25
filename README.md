@@ -1,6 +1,8 @@
 # landing-pod
 A tiny web server that reads bookmarks from a [`nb`](https://github.com/xwmx/nb) notebook and serves an index. Built to be used from any device on your network.
 
+![landing-pod filtered to the #clothing tag](docs/screenshot.png)
+
 ## What it does
 
 `nb` stores bookmarks as a markdown file within a notebook. `landing-pod` walks the notebook, parses each `*.bookmark.md` for its title, URL, and tags; honors the notebook's `.pindex` for pin order; and serves a single HTML page with:
