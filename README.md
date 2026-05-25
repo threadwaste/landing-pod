@@ -33,6 +33,52 @@ Possible patterns:
 1. On the same host where you work with a copy of your notebook
 2. Keep a checked out copy in sync (e.g., systemd timer)
 
+## Docker
+
+The provided `Dockerfile` is built on `ghcr.io/linuxserver/baseimage-alpine` and follows the [linuxserver.io](https://docs.linuxserver.io/) conventions: `PUID`/`PGID` for host UID/GID mapping, `TZ` for timezone, s6-overlay for signal handling and supervision.
+
+```sh
+docker build -t landing-pod .
+docker run -d \
+  --name landing-pod \
+  -e NOTEBOOK=bookmarks \
+  -e PUID=$(id -u) \
+  -e PGID=$(id -g) \
+  -e TZ=America/New_York \
+  -v ~/.nb:/nb:ro \
+  -p 3000:3000 \
+  --restart unless-stopped \
+  landing-pod
+```
+
+Or with compose:
+
+```yaml
+services:
+  landing-pod:
+    build: .
+    container_name: landing-pod
+    environment:
+      - NOTEBOOK=bookmarks
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+    volumes:
+      - ~/.nb:/nb:ro
+    ports:
+      - 3000:3000
+    restart: unless-stopped
+```
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NOTEBOOK` | `bookmarks` | Notebook name under `/nb` to serve |
+| `PORT` | `3000` | HTTP port (also `EXPOSE`d) |
+| `PUID` / `PGID` | `911` | UID/GID the process runs as (set to match your host user) |
+| `TZ` | unset | Timezone, e.g. `America/New_York` |
+
+Mount your nb root at `/nb` — landing-pod only reads, so `:ro` is safe.
+
 ## Architecture
 
 | Path | Role |
